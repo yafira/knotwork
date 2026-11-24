@@ -1,5 +1,5 @@
 // refreshes data/snapshot.json (thumbnails and the pink threads) from are.na. run: npm run sync
-// needs node 18+, no installs. takes about a minute and a half
+// needs node 20.9+, no installs. takes about a minute and a half
 // because are.na allows 30 requests a minute without a login
 
 import { writeFile } from 'node:fs/promises'
