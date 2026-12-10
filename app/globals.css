@@ -1,37 +1,50 @@
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('/fonts/DepartureMono-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
 /* layout: a thin header, then one scrolling main area. the graph fills it edge to edge, the index and channel pages scroll inside it */
 :root {
-  --bg: #f1eef6;
-  --surface: #fbfafd;
-  --ink: #241c36;
-  --muted: #6b6282;
-  --line: #d3cce2;
-  --thread: #cf3a8a;
-  --thread-soft: #f3d3e5;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* cream ground, deep violet ink, pastel blocks */
+  --bg: #f7f3e4;
+  --surface: #fffcf2;
+  --ink: #3a2d62;
+  --muted: #7e72a8;
+  --line: #d9cfe6;
+  --thread: #c25fc9;
+  --thread-soft: #f4d6f0;
+  --p-pink: #f6b8d1;
+  --p-lilac: #c7b5f4;
+  --p-mint: #a6dfcf;
+  --p-peach: #f7c5a8;
+  --p-butter: #f6e7a1;
+  --p-sky: #b7d8f5;
+  --mono: 'Departure Mono', 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #15111d;
-    --surface: #1e1829;
-    --ink: #ece6f7;
-    --muted: #9d93b5;
-    --line: #3a3050;
-    --thread: #ff7fbe;
-    --thread-soft: #4a2440;
+    --bg: #1d1831;
+    --surface: #272043;
+    --ink: #f3ecff;
+    --muted: #a79cd0;
+    --line: #3f3566;
+    --thread: #f29be0;
+    --thread-soft: #4d2c55;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #15111d;
-  --surface: #1e1829;
-  --ink: #ece6f7;
-  --muted: #9d93b5;
-  --line: #3a3050;
-  --thread: #ff7fbe;
-  --thread-soft: #4a2440;
+  --bg: #1d1831;
+  --surface: #272043;
+  --ink: #f3ecff;
+  --muted: #a79cd0;
+  --line: #3f3566;
+  --thread: #f29be0;
+  --thread-soft: #4d2c55;
   color-scheme: dark;
 }
 
@@ -41,7 +54,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   display: flex;
   flex-direction: column;
@@ -62,18 +75,31 @@ button, input, select { font: inherit; color: inherit; }
   padding-left: var(--gutter-l);
   padding-right: var(--gutter-r);
   padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--ink);
+  background: var(--surface);
 }
 .bar h1 {
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--thread);
 }
 .bar .counts { color: var(--muted); font-variant-numeric: tabular-nums; }
 .bar .spacer { flex: 1 1 0; }
 .bar .out { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .bar .out:hover { color: var(--thread); }
+.bar .theme {
+  font-size: 12px;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bar .theme:hover { background: var(--p-lilac); color: var(--ink); }
 
 .toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
 .toggle a {
@@ -93,13 +119,14 @@ main { flex: 1 1 0; min-height: 0; position: relative; overflow-y: auto; }
   width: 260px;
   padding: 10px 12px 8px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 11px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--p-lilac);
+  font-size: 12px;
   color: var(--muted);
 }
 .timeline .bars { display: flex; align-items: flex-end; gap: 2px; height: 36px; }
-.timeline .bars i { flex: 1 1 0; min-width: 2px; background: var(--line); border-radius: 1px; }
+.timeline .bars i { flex: 1 1 0; min-width: 2px; background: var(--p-lilac); border-radius: 1px; }
 .timeline .bars i.on { background: var(--thread); }
 .timeline .years { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .timeline label { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
@@ -147,9 +174,9 @@ main { flex: 1 1 0; min-height: 0; position: relative; overflow-y: auto; }
   gap: 4px;
   padding: 8px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  box-shadow: 0 10px 28px -18px var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--p-pink);
   font-size: 11px;
   pointer-events: none;
 }

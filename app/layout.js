@@ -2,6 +2,7 @@ import './globals.css'
 import { getSite } from '@/lib/arena'
 import { SITE } from '@/lib/shared'
 import Nav from '@/components/Nav'
+import ThemeToggle from '@/components/ThemeToggle'
 
 export const revalidate = 3600
 
@@ -23,11 +24,11 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        {/* set the saved theme before the first paint, so the page never flashes the wrong one */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}"
+          }}
         />
       </head>
       <body>
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }) {
           </span>
           <span className="spacer" />
           <Nav />
+          <ThemeToggle />
           <a className="out" href={SITE + '/' + site.user} target="_blank" rel="noopener">
             are.na ↗
           </a>

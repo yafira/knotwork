@@ -16,18 +16,18 @@ export default function Image() {
           width: '100%',
           height: '100%',
           padding: '80px',
-          background: '#f1eef6',
-          color: '#241c36'
+          background: '#f7f3e4',
+          color: '#3a2d62'
         }}
       >
         <div style={{ fontSize: 104, fontWeight: 600, letterSpacing: '-0.01em' }}>knotwork</div>
-        <div style={{ fontSize: 36, color: '#6b6282', marginTop: 20 }}>
+        <div style={{ fontSize: 36, color: '#7e72a8', marginTop: 20 }}>
           a map of the channels yafira keeps on are.na
         </div>
         <div style={{ display: 'flex', marginTop: 56, gap: 14 }}>
-          <div style={{ width: 18, height: 18, borderRadius: 9, background: '#cf3a8a' }} />
-          <div style={{ width: 18, height: 18, borderRadius: 9, background: '#241c36' }} />
-          <div style={{ width: 18, height: 18, borderRadius: 9, background: '#f3d3e5' }} />
+          <div style={{ width: 18, height: 18, borderRadius: 9, background: '#f6b8d1' }} />
+          <div style={{ width: 18, height: 18, borderRadius: 9, background: '#3a2d62' }} />
+          <div style={{ width: 18, height: 18, borderRadius: 9, background: '#c7b5f4' }} />
         </div>
       </div>
     ),
