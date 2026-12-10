@@ -507,3 +507,13 @@ main:focus-visible { outline: none; }
   .dblock { animation: none; }
   .dprogress i { animation: none; width: 0; }
 }
+
+/* about */
+.about { max-width: 62ch; }
+.about h2 { font-size: 22px; font-weight: 400; color: var(--thread); margin: 0 0 12px; }
+.about h3 { font-size: 14px; font-weight: 400; margin: 24px 0 8px; color: var(--ink); }
+.about p, .about li { font-size: 14px; color: var(--ink); }
+.about ul { padding-left: 18px; }
+.about li { margin-bottom: 8px; }
+.about b { color: var(--thread); font-weight: 400; }
+.about .sign { color: var(--muted); margin-top: 28px; }
