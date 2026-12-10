@@ -128,6 +128,20 @@ main { flex: 1 1 0; min-height: 0; position: relative; overflow-y: auto; }
 .timeline .bars { display: flex; align-items: flex-end; gap: 2px; height: 36px; }
 .timeline .bars i { flex: 1 1 0; min-width: 2px; background: var(--p-lilac); border-radius: 1px; }
 .timeline .bars i.on { background: var(--thread); }
+/* the bars rise in one after another when the page opens, and the panel fades in */
+@keyframes rise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.timeline { animation: fade-up 0.5s ease-out both; }
+.timeline .bars i { transform-origin: bottom; animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .timeline, .timeline .bars i { animation: none; }
+}
 .timeline .years { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
 .timeline label { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
 .timeline input[type="range"] { width: 100%; accent-color: var(--thread); margin: 0; }
