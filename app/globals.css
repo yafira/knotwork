@@ -62,7 +62,7 @@ button, input, select { font: inherit; color: inherit; }
   padding-left: var(--gutter-l);
   padding-right: var(--gutter-r);
   padding-top: calc(12px + env(safe-area-inset-top, 0px));
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px solid var(--line);
 }
 .bar h1 {
   margin: 0;
@@ -86,6 +86,25 @@ button, input, select { font: inherit; color: inherit; }
 main { flex: 1 1 0; min-height: 0; position: relative; overflow-y: auto; }
 
 /* graph */
+.timeline {
+  position: absolute;
+  top: 14px;
+  left: var(--gutter-l);
+  width: 260px;
+  padding: 10px 12px 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.timeline .bars { display: flex; align-items: flex-end; gap: 2px; height: 36px; }
+.timeline .bars i { flex: 1 1 0; min-width: 2px; background: var(--line); border-radius: 1px; }
+.timeline .bars i.on { background: var(--thread); }
+.timeline .years { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.timeline label { display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; }
+.timeline input[type="range"] { width: 100%; accent-color: var(--thread); margin: 0; }
+.timeline .count { margin: 6px 0 0; }
 .graph { position: absolute; inset: 0; }
 .graph canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .graph canvas.over { cursor: pointer; }
