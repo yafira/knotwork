@@ -6,6 +6,8 @@ import Nav from '@/components/Nav'
 export const revalidate = 3600
 
 export const metadata = {
+  // set SITE_URL to the deployed address so the preview image gets a full link
+  metadataBase: new URL(process.env.SITE_URL || 'http://localhost:3000'),
   title: { default: 'knotwork', template: '%s · knotwork' },
   description: 'a map of the channels yafira keeps on are.na'
 }
