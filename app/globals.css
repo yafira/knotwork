@@ -589,3 +589,10 @@ main:focus-visible { outline: none; }
   .legend { font-size: 10px; }
   .map-sample { left: auto; right: var(--gutter-r); bottom: 96px; max-width: 60%; font-size: 11px; }
 }
+
+/* the case study has its own background, so it reads as separate from the app */
+main:has(.cs) { background: #ece4f8; }
+[data-theme="dark"] main:has(.cs) { background: #2b2244; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) main:has(.cs) { background: #2b2244; }
+}
