@@ -84,8 +84,7 @@ for (const c of mine) {
 
   // print one block of each type that had no preview, so the field names can be checked
   for (const b of blocks) {
-    if (b.type === 'Image' || sampled.has(b.type)) continue
-    if (th.length) break
+    if (b.type === 'Image' || b.image?.small?.src || sampled.has(b.type)) continue
     sampled.add(b.type)
     console.log('sample', b.type, JSON.stringify({ keys: Object.keys(b), image: b.image, attachment: b.attachment }).slice(0, 400))
   }
