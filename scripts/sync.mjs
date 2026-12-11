@@ -47,6 +47,7 @@ const mine = list.data.filter((c) => c.owner.slug === USER)
 
 const channels = []
 const homes = {}
+const sampled = new Set()
 
 for (const c of mine) {
   let page = 1
@@ -72,6 +73,14 @@ for (const c of mine) {
         if (words) th.push('text:' + words)
       }
     }
+  }
+
+  // print one block of each type that had no preview, so the field names can be checked
+  for (const b of blocks) {
+    if (b.type === 'Image' || sampled.has(b.type)) continue
+    if (th.length) break
+    sampled.add(b.type)
+    console.log('sample', b.type, JSON.stringify({ keys: Object.keys(b), image: b.image, attachment: b.attachment }).slice(0, 400))
   }
 
   channels.push({
