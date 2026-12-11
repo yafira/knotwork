@@ -95,6 +95,8 @@ export default function CaseStudy() {
         the positions come from a force-directed layout that I wrote myself. every channel pushes away from every other
         channel, and each knot acts like a spring that pulls its two channels together. the simulation repeats small
         steps until the movement levels off, so the picture settles into clusters without anyone placing a node by hand.
+        the idea goes back to fruchterman and reingold's 1991 paper on force-directed placement, which treats a graph as a
+        set of particles that repel and connected particles that attract (<a href="https://www.reingold.co/force-directed.pdf" target="_blank" rel="noopener noreferrer">source ↗</a>).
       </p>
       <p>
         it is drawn on a single canvas element rather than as one dom node per block. that keeps all 972 blocks moving
