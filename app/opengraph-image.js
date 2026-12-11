@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 // the link preview image. next serves it at /opengraph-image
-export const alt = 'knotwork, a map of the channels yafira keeps on are.na'
+export const alt = 'knotwork, a map of my channels on are.na'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -22,7 +22,7 @@ export default function Image() {
       >
         <div style={{ fontSize: 104, fontWeight: 600, letterSpacing: '-0.01em' }}>knotwork</div>
         <div style={{ fontSize: 36, color: '#7e72a8', marginTop: 20 }}>
-          a map of the channels yafira keeps on are.na
+          a map of my channels on are.na
         </div>
         <div style={{ display: 'flex', marginTop: 56, gap: 14 }}>
           <div style={{ width: 18, height: 18, borderRadius: 9, background: '#f6b8d1' }} />
