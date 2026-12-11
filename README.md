@@ -13,17 +13,18 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 - **channel pages** (`/c/[slug]`): one channel's blocks, my note on it if there is one, and who else keeps its blocks
 - **case study** (`/casestudy`): how the graph was built and why. the info icon in the header links here
 - **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly stays in one channel, sometimes crosses through a shared block into another, and now and then jumps. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
+- **make a map** (`/try`): enter any are.na username and get a sample map of their public channels. the map lives at `/u/[username]`, with a channel list at `/u/[username]/channels`
 
-## planned: make your own map
+## make your own map
 
-the next step is letting other people build a map of their own public are.na channels. the plan:
+anyone can enter an are.na username at `/try` and get a sample map of their public channels, at `/u/[username]`.
 
-- an entry page asks for an are.na username
-- a background job reads their public channels (60 at most in the first version) and saves the result
-- the result lives at `/u/[username]`, using the same views as this site
-- results are stored in a key-value store (vercel kv is the plan), and people can delete their map
+- a build reads the first 20 public channels of the username, and the first 100 blocks of each. the map says how many channels it shows out of the total
+- links only show blocks shared between channels in the sample
+- a build is saved as one private file per username in vercel blob. a second build within an hour returns the saved map instead of rebuilding
+- the builder paces its are.na requests, and waits and retries when are.na rate limits it
 
-none of this is built yet. this readme will be updated when it is.
+the map builder needs `BLOB_READ_WRITE_TOKEN`, which vercel adds when a blob store is connected to the project. pull it locally with `npx vercel env pull .env.local`.
 
 ## run it
 
@@ -60,6 +61,8 @@ change `USER` in `lib/shared.js`, `scripts/sync.mjs` and `scripts/sync-connectio
 - `app/` pages and the `/api/` routes for blocks and connections
 - `components/` the react pieces
 - `lib/graph.js` the canvas graph, `lib/arena.js` are.na fetching, `lib/notes.js` the notes folder, `lib/shared.js` helpers
+- `lib/build.js` builds a map from a username's channels, `lib/maps.js` saves and reads maps in vercel blob
+- `app/api/map/[username]` the map api, `app/try` the username page, `app/u/[username]` the map pages
 - `scripts/` the two syncs
 
 data from the [are.na api](https://www.are.na/developers). type is ibm plex mono.

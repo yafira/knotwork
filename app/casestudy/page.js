@@ -105,12 +105,29 @@ export default function CaseStudy() {
           <dd>are.na api, cached hourly, with a local snapshot</dd>
         </div>
         <div>
+          <dt>storage</dt>
+          <dd>vercel blob, one private json file per map</dd>
+        </div>
+        <div>
           <dt>hosting</dt>
           <dd>vercel</dd>
         </div>
       </dl>
 
-      <h3>07 — what's next</h3>
+      <h3>07 — make your own map</h3>
+      <p>
+        the map is only useful if other people can see it too. anyone can enter an are.na username on the make a map
+        page, and the site builds a sample of their public channels. the first build reads their first 20 channels and
+        the first 100 blocks of each, and works out which channels share a block. the result is saved as one private
+        file in vercel blob, so the site reads it back for the map page.
+      </p>
+      <p>
+        a sample keeps the build short. each map says how many channels it shows out of the total, and its links only
+        cover blocks shared inside that sample. a second build within an hour returns the saved map instead of rebuilding,
+        and the builder paces its requests to are.na so it stays within their rate limit.
+      </p>
+
+      <h3>08 — what's next</h3>
       <p>
         thumbnails for every block type are still being filled in through the sync script. channel notes are in
         place, and the next step is writing more of them, so each channel can say why it matters, not only what it holds.
