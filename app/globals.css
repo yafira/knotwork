@@ -583,7 +583,27 @@ main:focus-visible { outline: none; }
 /* graph key lower, and small screens */
 .legend { bottom: 8px; }
 
-.brand-mark { display: inline-block; vertical-align: -4px; margin-right: 6px; }
+/* the o in the wordmark: a pink dot on a short pink line, joined to the w */
+.o-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: var(--ink);
+  vertical-align: 0.1em;
+  margin: 0 -0.08em 0 0.12em;
+}
+.o-dot::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 0.32em;
+  height: 2px;
+  background: var(--ink);
+  transform: translateY(-50%);
+}
 
 /* zoom buttons, so zooming is visible without knowing to scroll */
 .zoom {
