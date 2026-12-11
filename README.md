@@ -8,15 +8,13 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 
 ## screenshots
 
-<img src="docs/screenshot-graph.png" alt="the graph in light mode, with the sample note in the corner" width="640">
+![the graph in light mode, with the sample note in the corner](docs/screenshot-graph.png)
 
-<img src="docs/screenshot-channel.png" alt="a channel's drawer: its blocks, and who else keeps them" width="640">
+![a channel's drawer: its blocks, and who else keeps them](docs/screenshot-channel.png)
 
-<img src="docs/screenshot-drawer.png" alt="a channel open over the graph" width="640">
+![a channel open over the graph](docs/screenshot-drawer.png)
 
-<img src="docs/screenshot-drift.png" alt="drift in dark mode, moving through one block at a time" width="640">
-
-<img src="docs/screenshot-walk.gif" alt="a walk through the graph, sped up" width="640">
+![drift in dark mode, moving through one block at a time](docs/screenshot-drift.png)
 
 ## what's on it
 
@@ -24,7 +22,10 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 - **index** (`/channels`): every channel as a card, searchable and sortable
 - **channel pages** (`/c/[slug]`): one channel's blocks, my note on it if there is one, and who else keeps its blocks
 - **case study** (`/casestudy`): how the graph was built and why. the info icon in the header links here
-- **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly stays in one channel, sometimes crosses through a shared block into another, and now and then jumps. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
+- **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly jumps to a random channel of mine, and when the block is shared it sometimes crosses the knot into the other channel. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
+
+<p align="center"><img src="docs/screenshot-walk.gif" alt="a walk through the graph, sped up" width="640"></p>
+
 - **make a map** (`/try`): enter any are.na username and get a sample map of their public channels. the map lives at `/u/[username]`, with an index of cards at `/u/[username]/channels`. the cards open on are.na
 
 ## make your own map
