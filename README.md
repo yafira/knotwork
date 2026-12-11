@@ -13,7 +13,7 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 - **channel pages** (`/c/[slug]`): one channel's blocks, my note on it if there is one, and who else keeps its blocks
 - **case study** (`/casestudy`): how the graph was built and why. the info icon in the header links here
 - **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly stays in one channel, sometimes crosses through a shared block into another, and now and then jumps. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
-- **make a map** (`/try`): enter any are.na username and get a sample map of their public channels. the map lives at `/u/[username]`, with a channel list at `/u/[username]/channels`
+- **make a map** (`/try`): enter any are.na username and get a sample map of their public channels. the map lives at `/u/[username]`, with an index of cards at `/u/[username]/channels`. the cards open on are.na
 
 ## make your own map
 
@@ -23,6 +23,7 @@ anyone can enter an are.na username at `/try` and get a sample map of their publ
 - links only show blocks shared between channels in the sample
 - a build is saved as one private file per username in vercel blob. a second build within an hour returns the saved map instead of rebuilding
 - the builder paces its are.na requests, and waits and retries when are.na rate limits it
+- the graph and the index are the two views of a map, the same as on this site
 
 the map builder needs `BLOB_READ_WRITE_TOKEN`, which vercel adds when a blob store is connected to the project. pull it locally with `npx vercel env pull .env.local`.
 
@@ -34,10 +35,6 @@ npm run dev
 ```
 
 then open http://localhost:3000. it needs node 20.9 or newer.
-
-## channel notes
-
-any channel can have a short note from me that only lives here, not on are.na. write it as a text file in `notes/`, named after the channel (`notes/alt os.md` works). see [`notes/README.md`](notes/README.md).
 
 ## keeping it in sync
 

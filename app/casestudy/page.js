@@ -126,6 +126,10 @@ export default function CaseStudy() {
         cover blocks shared inside that sample. a second build within an hour returns the saved map instead of rebuilding,
         and the builder paces its requests to are.na so it stays within their rate limit.
       </p>
+      <p>
+        a map opens as the same graph as the home page, with a timeline and the pink knots. the index beside it is a grid
+        of cards, and each card opens that channel on are.na, since the site only keeps the sample and not the blocks.
+      </p>
 
       <h3>08 — what's next</h3>
       <p>
