@@ -68,8 +68,15 @@ for (const c of mine) {
       const key = b.image?.filename ? b.id + '/' + b.image.filename : null
       if (b.type === 'Image' && key && thumbUrl(key) === b.image.small?.src) th.push(key)
       else if (b.image?.small?.src) th.push(b.image.small.src)
-      else if (b.type === 'Text') {
-        const words = ((b.content?.plain || b.content || b.title || '') + '').trim().split(/\s+/).slice(0, 12).join(' ')
+      else {
+        // no picture: show the words instead, the title, or the link's domain
+        let words = ((b.content?.plain || b.content || '') + '').trim()
+        if (!words && b.type !== 'Text') words = (b.title || '').trim()
+        if (!words && b.source?.url) {
+          try { words = new URL(b.source.url).hostname.replace(/^www\./, '') } catch (e) {}
+        }
+        if (!words) words = String(b.title || b.type || '')
+        words = words.split(/\s+/).slice(0, 12).join(' ')
         if (words) th.push('text:' + words)
       }
     }
