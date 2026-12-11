@@ -45,6 +45,9 @@ export default async function RootLayout({ children }) {
           </a>
         </header>
         <main>{children}</main>
+        <footer className="foot">
+          crafted by <a href="https://electrocute.io" target="_blank" rel="noopener">electrocute lab</a>
+        </footer>
       </body>
     </html>
   )

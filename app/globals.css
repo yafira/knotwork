@@ -536,3 +536,6 @@ main:focus-visible { outline: none; }
 @media (max-width: 520px) { .glossary { grid-template-columns: 1fr; } }
 
 .strip .words { font-size: 10px; line-height: 1.3; color: var(--muted); overflow: hidden; padding: 6px; background: var(--surface); border: 1px solid var(--line); aspect-ratio: 1; }
+
+.foot { padding: 32px 20px; font-size: 13px; color: var(--muted); text-align: center; }
+.foot a { color: var(--thread); }
