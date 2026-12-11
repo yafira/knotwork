@@ -6,6 +6,18 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 
 ![the knotwork graph: my channels, their blocks, and other people's channels around the edge](docs/graph.png)
 
+## screenshots
+
+![the graph in light mode, with the sample note in the corner](docs/screenshot-graph.png)
+
+![a channel's drawer: its blocks, and who else keeps them](docs/screenshot-channel.png)
+
+![a channel open over the graph](docs/screenshot-drawer.png)
+
+![drift in dark mode, moving through one block at a time](docs/screenshot-drift.png)
+
+![a walk through the graph, sped up](docs/screenshot-walk.gif)
+
 ## what's on it
 
 - **graph** (`/`): my channels and every block inside them. pink lines join my channels that share blocks. hollow nodes around the edge are other people's channels that hold my blocks, each tied to the channels of mine it overlaps with most. hover a block to see it, click a channel to open it. the legend switches the other people's channels on and off
