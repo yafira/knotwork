@@ -35,7 +35,7 @@ export default async function MapPage({ params }) {
       <GraphView site={site} name={map.name} base={'/u/' + username} />
       <p className="map-sample">
         work in progress. a sample of {map.sample.shown} of {map.sample.of} channels, the first {map.sample.blocksPerChannel} blocks of each.{' '}
-        <a href={'/u/' + username + '/channels'}>channel list</a>
+        <a href={'/u/' + username + '/channels'}>index</a>
       </p>
     </>
   )

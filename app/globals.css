@@ -596,3 +596,7 @@ main:has(.cs) { background: #ece4f8; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) main:has(.cs) { background: #2b2244; }
 }
+
+/* map index intro */
+.map-intro { padding: 0 var(--gutter-r) 0 var(--gutter-l); font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
+.map-shared { padding-top: 0; }

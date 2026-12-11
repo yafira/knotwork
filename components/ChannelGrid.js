@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { thumb, when, count } from '@/lib/shared'
+import { thumb, when, count, channelUrl } from '@/lib/shared'
 
 function Thumb({ src }) {
   const [broken, setBroken] = useState(false)
@@ -14,7 +14,9 @@ function Thumb({ src }) {
   return <img src={url} alt="" loading="lazy" onError={() => setBroken(true)} />
 }
 
-export default function ChannelGrid({ channels }) {
+// owner: a username, for someone else's map. their cards open on are.na instead of here
+// showThumbs: false when the channels have no previews
+export default function ChannelGrid({ channels, owner, showThumbs = true }) {
   const [q, setQ] = useState('')
   const [sort, setSort] = useState('recent')
 
@@ -42,22 +44,37 @@ export default function ChannelGrid({ channels }) {
         </select>
       </div>
       <ul className="grid">
-        {list.map((c) => (
-          <li key={c.s}>
-            <Link className="card" href={'/c/' + c.s}>
-              <div className="strip">
-                {[0, 1, 2].map((i) => (
-                  <Thumb key={i} src={c.th[i]} />
-                ))}
-              </div>
+        {list.map((c) => {
+          const body = (
+            <>
+              {showThumbs && (
+                <div className="strip">
+                  {[0, 1, 2].map((i) => (
+                    <Thumb key={i} src={c.th[i]} />
+                  ))}
+                </div>
+              )}
               <h2>{c.t.toLowerCase()}</h2>
               {c.d && <p>{c.d}</p>}
               <span className="meta">
                 {count(c.n)} · updated {when(c.u)}
               </span>
-            </Link>
-          </li>
-        ))}
+            </>
+          )
+          return (
+            <li key={c.s}>
+              {owner ? (
+                <a className="card" href={channelUrl(c.s, owner)} target="_blank" rel="noopener">
+                  {body}
+                </a>
+              ) : (
+                <Link className="card" href={'/c/' + c.s}>
+                  {body}
+                </Link>
+              )}
+            </li>
+          )
+        })}
       </ul>
       {list.length === 0 && <p className="none">no channels match that search.</p>}
     </>
