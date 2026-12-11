@@ -71,8 +71,8 @@ export default function CaseStudy() {
       <h3>03 — let the graph settle</h3>
       <p>
         the layout is force-directed. the channels push apart and the knots pull linked ones together, so the picture
-        settles into clusters without me placing anything by hand. it is drawn on canvas, which keeps it smooth with
-        about a thousand blocks on screen.
+        settles into clusters without me placing anything by hand. it is drawn on canvas, which keeps it smooth across
+        all 972 blocks.
       </p>
 
       <h3>04 — a timeline, an index, and a walk</h3>
@@ -112,8 +112,8 @@ export default function CaseStudy() {
 
       <h3>07 — what's next</h3>
       <p>
-        thumbnails for every block type are still being filled in through the sync script. the next thing I want is
-        to let each channel carry a short note of mine, so the map can say why a channel matters, not only what it holds.
+        thumbnails for every block type are still being filled in through the sync script. channel notes are in
+        place, and the next step is writing more of them, so each channel can say why it matters, not only what it holds.
       </p>
 
       <p className="cs-links">
