@@ -35,7 +35,7 @@ export default async function RootLayout({ children }) {
         <header className="bar">
           <h1>knotwork</h1>
           <span className="counts">
-            {site.name} · {site.channels.length} channels · {site.total} blocks
+            {site.name} @ electrocute lab · {site.channels.length} channels · {site.total} blocks
           </span>
           <span className="spacer" />
           <Nav />
