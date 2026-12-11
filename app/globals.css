@@ -583,6 +583,8 @@ main:focus-visible { outline: none; }
 /* graph key lower, and small screens */
 .legend { bottom: 8px; }
 
+.brand-mark { display: inline-block; vertical-align: -4px; margin-right: 6px; }
+
 /* zoom buttons, so zooming is visible without knowing to scroll */
 .zoom {
   position: absolute;

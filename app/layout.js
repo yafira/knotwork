@@ -33,7 +33,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <header className="bar">
-          <h1><a href="/">knotwork</a></h1>
+          <h1><a href="/"><img src="/logo.svg" alt="" width="22" height="22" className="brand-mark" />knotwork</a></h1>
           <a className="info" href="/casestudy" aria-label="case study" title="case study">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
