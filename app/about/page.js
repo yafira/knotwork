@@ -50,27 +50,27 @@ export default function About() {
       </figure>
 
       <h3>the graph</h3>
-      <ul className="legend">
+      <ul className="glossary">
         <li>
-          <span className="sw ch" aria-hidden="true" />
+          <span className="swatch ch" aria-hidden="true" />
           <span>
             <b>a channel</b> is a big dot. it is one of my collections on are.na, like soft computing or poetronics.
           </span>
         </li>
         <li>
-          <span className="sw blk" aria-hidden="true" />
+          <span className="swatch blk" aria-hidden="true" />
           <span>
             <b>a block</b> is a small dot around its channel. it is one thing I saved: a link, an image, a note.
           </span>
         </li>
         <li>
-          <span className="sw knot" aria-hidden="true" />
+          <span className="swatch knot" aria-hidden="true" />
           <span>
             <b>a knot</b> is a pink line between two channels that hold the same block.
           </span>
         </li>
         <li>
-          <span className="sw tl" aria-hidden="true" />
+          <span className="swatch tl" aria-hidden="true" />
           <span>
             <b>the timeline</b> at the top left filters by the year each channel was made. drag the handles to narrow
             the map to a period.
