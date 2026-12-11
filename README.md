@@ -9,7 +9,7 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 ## what's on it
 
 - **graph** (`/`): my channels and every block inside them. pink lines join my channels that share blocks. hollow nodes around the edge are other people's channels that hold my blocks, each tied to the channels of mine it overlaps with most. hover a block to see it, click a channel to open it. the legend switches the other people's channels on and off
-- **index** (`/index`): every channel as a card, searchable and sortable
+- **index** (`/channels`): every channel as a card, searchable and sortable
 - **channel pages** (`/c/[slug]`): one channel's blocks, my note on it if there is one, and who else keeps its blocks
 - **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly stays in one channel, sometimes crosses through a shared block into another, and now and then jumps. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
 

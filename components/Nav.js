@@ -3,7 +3,7 @@
 import { usePathname } from 'next/navigation'
 
 // plain links, so each view loads its own page. the graph changes the url itself,
-// which left the client router out of step and kept the graph on screen under /index
+// which left the client router out of step with the url
 export default function Nav() {
   const path = usePathname()
   return (
@@ -11,7 +11,7 @@ export default function Nav() {
       <a href="/" aria-current={path === '/' ? 'page' : undefined}>
         graph
       </a>
-      <a href="/index" aria-current={path === '/index' || path.startsWith('/c/') ? 'page' : undefined}>
+      <a href="/channels" aria-current={path === '/channels' || path.startsWith('/c/') ? 'page' : undefined}>
         index
       </a>
       <a href="/drift" aria-current={path === '/drift' ? 'page' : undefined}>

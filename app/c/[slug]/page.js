@@ -41,7 +41,7 @@ export default async function Channel({ params }) {
   return (
     <article className="page">
       <header className="chead">
-        <Link className="back" href="/index">
+        <Link className="back" href="/channels">
           ← all channels
         </Link>
         <h2>{channel.t.toLowerCase()}</h2>
