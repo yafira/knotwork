@@ -20,7 +20,7 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 
 - **graph** (`/`): my channels and every block inside them. pink lines join my channels that share blocks. hollow nodes around the edge are other people's channels that hold my blocks, each tied to the channels of mine it overlaps with most. hover a block to see it, click a channel to open it. the legend switches the other people's channels on and off
 - **index** (`/channels`): every channel as a card, searchable and sortable
-- **channel pages** (`/c/[slug]`): one channel's blocks, my note on it if there is one, and who else keeps its blocks
+- **channel pages** (`/c/[slug]`): one channel's blocks and who else keeps its blocks
 - **case study** (`/casestudy`): how the graph was built and why. the info icon in the header links here
 - **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly jumps to a random channel of mine, and when the block is shared it sometimes crosses the knot into the other channel. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
 
@@ -64,13 +64,13 @@ it's a plain next.js app, so any host that runs next.js works. set `ARENA_TOKEN`
 
 ## using it for your own are.na
 
-change `USER` in `lib/shared.js`, `scripts/sync.mjs` and `scripts/sync-connections.mjs`, run both syncs, and empty out `notes/`.
+change `USER` in `lib/shared.js`, `scripts/sync.mjs` and `scripts/sync-connections.mjs`, and run both syncs.
 
 ## where things are
 
 - `app/` pages and the `/api/` routes for blocks and connections
 - `components/` the react pieces
-- `lib/graph.js` the canvas graph, `lib/arena.js` are.na fetching, `lib/notes.js` the notes folder, `lib/shared.js` helpers
+- `lib/graph.js` the canvas graph, `lib/arena.js` are.na fetching, `lib/shared.js` helpers
 - `lib/build.js` builds a map from a username's channels, `lib/maps.js` saves and reads maps in vercel blob
 - `app/api/map/[username]` the map api, `app/try` the username page, `app/u/[username]` the map pages
 - `scripts/` the two syncs

@@ -130,6 +130,34 @@ export default function CaseStudy() {
         keeps the last few stops, so you can step back to any of them.
       </p>
 
+      <figure className="diagram">
+        <svg viewBox="0 0 640 220" role="img" aria-label="a drift walk across three channels: stays inside a channel, a jump to another channel, and a crossing through a shared block">
+          {[[20, 'channel A'], [230, 'channel B'], [440, 'channel C']].map(([x, t]) => (
+            <g key={t}>
+              <rect x={x} y="30" width="180" height="160" rx="10" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+              <text x={x + 90} y="54" textAnchor="middle" fontSize="13" fill="currentColor">{t}</text>
+            </g>
+          ))}
+          <line x1="80" y1="110" x2="150" y2="150" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <path d="M150 150 Q335 10 520 120" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeDasharray: '5 5' }} />
+          <line x1="520" y1="120" x2="320" y2="130" style={{ stroke: 'var(--thread)', strokeWidth: 4 }} />
+          <line x1="320" y1="130" x2="300" y2="170" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          {[[80, 110, 1], [150, 150, 2], [520, 120, 3], [320, 130, 4], [300, 170, 5]].map(([x, y, n]) => (
+            <g key={n}>
+              <circle cx={x} cy={y} r="12" style={{ fill: 'var(--surface)', stroke: 'currentColor', strokeWidth: 1.5 }} />
+              <text x={x} y={y + 4} textAnchor="middle" fontSize="12" fill="currentColor">{n}</text>
+            </g>
+          ))}
+          <line x1="20" y1="206" x2="60" y2="206" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <text x="68" y="210" fontSize="12" fill="currentColor">stays in a channel</text>
+          <line x1="250" y1="206" x2="290" y2="206" style={{ stroke: 'currentColor', strokeWidth: 1.5, strokeDasharray: '5 5' }} />
+          <text x="298" y="210" fontSize="12" fill="currentColor">jumps to another channel</text>
+          <line x1="470" y1="206" x2="510" y2="206" style={{ stroke: 'var(--thread)', strokeWidth: 4 }} />
+          <text x="518" y="210" fontSize="12" fill="currentColor">crosses a knot</text>
+        </svg>
+        <figcaption>a walk is a sequence of blocks. most steps jump to another channel, and a shared block can carry it across a knot.</figcaption>
+      </figure>
+
       <h3>05 — where the data comes from</h3>
       <p>
         channels come live from the are.na v3 api. each channel's contents are fetched a hundred at a time, and each
@@ -192,7 +220,7 @@ export default function CaseStudy() {
             [10, 20, 'username', 'entered on make a map'],
             [230, 20, 'first 100 channels', '20 picked at random'],
             [450, 20, 'blocks, 100 each', 'random start page'],
-            [450, 124, 'shared pairs', 'counted per channel pair'],
+            [450, 124, 'shared pairs', 'counted per pair'],
             [230, 124, 'saved to vercel blob', 'maps/[username].json'],
             [10, 124, 'map page', 'reads the saved file'],
           ].map(([x, y, a, b], i) => (
@@ -214,8 +242,7 @@ export default function CaseStudy() {
       <h3>08 — what's next</h3>
       <p>
         thumbnails for every block type are still being filled in through the sync script, so text, link and image
-        blocks do not all have previews yet. channel notes are in place, and the next step is writing more of them, so
-        each channel can say why it matters, not only what it holds.
+        blocks do not all have previews yet.
       </p>
 
       <p className="cs-links">

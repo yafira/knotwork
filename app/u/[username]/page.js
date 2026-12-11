@@ -26,8 +26,7 @@ export default async function MapPage({ params }) {
     total: map.total,
     outside: [],
     outsideCount: 0,
-    outsideBy: {},
-    notes: {}
+    outsideBy: {}
   }
 
   return (

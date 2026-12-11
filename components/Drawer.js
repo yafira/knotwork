@@ -4,7 +4,6 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { SITE, when, count, threadsFor } from '@/lib/shared'
 import Blocks from '@/components/Blocks'
-import Note from '@/components/Note'
 import Elsewhere from '@/components/Elsewhere'
 
 export default function Drawer({ site, slug, onOpen, onClose }) {
@@ -35,7 +34,6 @@ export default function Drawer({ site, slug, onOpen, onClose }) {
           </button>
         </div>
         {channel.d && <p>{channel.d}</p>}
-        <Note text={site.notes && site.notes[slug]} />
         <div className="meta">
           <span>{count(channel.n)}</span>
           <span>started {when(channel.c)}</span>
