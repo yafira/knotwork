@@ -241,9 +241,19 @@ export default function CaseStudy() {
 
       <h3>08 — what's next</h3>
       <p>
-        thumbnails for every block type are still being filled in through the sync script, so text, link and image
-        blocks do not all have previews yet.
+        the map now shows when it was built, and a visitor can start a new sample once the hour is up. the next steps:
       </p>
+      <ul>
+        <li>
+          explain build failures. a missing, private, or rate-limited username should each get its own message and a retry.
+        </li>
+        <li>
+          finish the thumbnails. the sync script still skips some block types, so those show only a title.
+        </li>
+        <li>
+          search the graph, not only the index, so a typed channel name lights up its node.
+        </li>
+      </ul>
 
       <p className="cs-links">
         <a href="/">open the graph ↗</a>

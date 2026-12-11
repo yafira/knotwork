@@ -53,6 +53,10 @@ export default function GraphView({ site, name = 'knotwork', base = '/' }) {
     if (graph.current) graph.current.setRange(f === lo && t === hi ? null : [f, t])
   }
 
+  function zoom(factor) {
+    if (graph.current) graph.current.zoom(factor)
+  }
+
   function show(slug) {
     const url = (slug ? base + '?c=' + slug : base) || '/'
     if (location.pathname + location.search !== url) history.pushState(null, '', url)
@@ -144,6 +148,10 @@ export default function GraphView({ site, name = 'knotwork', base = '/' }) {
           </p>
         </div>
       )}
+      <div className="zoom">
+        <button onClick={() => zoom(1.25)} aria-label="zoom in">+</button>
+        <button onClick={() => zoom(0.8)} aria-label="zoom out">−</button>
+      </div>
       <div className="legend">
         <span>
           <i className="dot big" />

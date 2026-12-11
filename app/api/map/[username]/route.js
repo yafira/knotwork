@@ -24,8 +24,10 @@ export async function POST(request, { params }) {
   if (!valid(username)) return Response.json({ error: 'bad username' }, { status: 400 })
 
   const existing = await readMap(username)
-  if (existing && Date.now() - Date.parse(existing.builtAt) < COOLDOWN) {
-    return Response.json(existing)
+  const age = existing ? Date.now() - Date.parse(existing.builtAt) : Infinity
+  if (existing && age < COOLDOWN) {
+    // say when a new sample is allowed, so the page can tell the visitor
+    return Response.json({ ...existing, cached: true, nextBuildIn: Math.ceil((COOLDOWN - age) / 60000) })
   }
 
   try {

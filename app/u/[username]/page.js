@@ -18,6 +18,8 @@ export default async function MapPage({ params }) {
   }
 
   // the graph reads the same fields as the home page, so the saved map fills them in
+  const built = new Date(map.builtAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+
   const site = {
     user: username,
     name: map.name,
@@ -33,8 +35,8 @@ export default async function MapPage({ params }) {
     <div className="map-root">
       <GraphView site={site} name={map.name} base={'/u/' + username} />
       <p className="map-sample">
-        work in progress. a sample of {map.sample.shown} of {map.sample.of} channels, the first {map.sample.blocksPerChannel} blocks of each.{' '}
-        <a href={'/u/' + username + '/channels'}>index</a>
+        work in progress. a sample of {map.sample.shown} of {map.sample.of} channels, the first {map.sample.blocksPerChannel} blocks of each, built {built}.{' '}
+        <a href={'/u/' + username + '/channels'}>index</a> · <a href={'/try?u=' + username}>make a new sample</a>
       </p>
     </div>
   )

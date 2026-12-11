@@ -582,6 +582,31 @@ main:focus-visible { outline: none; }
 
 /* graph key lower, and small screens */
 .legend { bottom: 8px; }
+
+/* zoom buttons, so zooming is visible without knowing to scroll */
+.zoom {
+  position: absolute;
+  right: var(--gutter-r);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3;
+}
+.zoom button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.zoom button:hover, .zoom button:focus-visible { background: var(--p-lilac); }
 @media (max-width: 640px) {
   .timeline { top: 10px; width: min(260px, calc(100% - 2 * var(--gutter-l))); padding: 8px 10px 6px; }
   .timeline .bars { height: 24px; }
