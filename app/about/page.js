@@ -111,6 +111,10 @@ export default function About() {
         one thread.
       </p>
 
+      <p>
+        want a sample map of your own are.na? <a href="/try">make one here</a>. it's a work in progress.
+      </p>
+
       <p className="sign">yafira</p>
     </article>
   )

@@ -20,6 +20,9 @@ export default function Nav() {
       <a href="/about" aria-current={path === '/about' ? 'page' : undefined}>
         about
       </a>
+      <a href="/try" aria-current={path === '/try' ? 'page' : undefined}>
+        make a map
+      </a>
     </nav>
   )
 }

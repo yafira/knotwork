@@ -54,6 +54,8 @@ export default async function RootLayout({ children }) {
         <main>{children}</main>
         <footer className="foot">
           crafted by <a href="https://electrocutelab.com" target="_blank" rel="noopener">electrocute lab</a>
+          {' · '}
+          <a href="/try">make your own map</a>
         </footer>
       </body>
     </html>

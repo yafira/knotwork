@@ -579,3 +579,13 @@ main:focus-visible { outline: none; }
 .map-page h3 { font-size: 15px; font-weight: 400; color: var(--thread); margin: 32px 0 10px; }
 .map-page p, .map-page li { font-size: 14px; line-height: 1.6; color: var(--ink); }
 .map-sample { position: absolute; right: var(--gutter-r); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: 30ch; margin: 0; padding: 10px 12px 8px; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 var(--p-lilac); font-size: 12px; line-height: 1.5; color: var(--muted); z-index: 2; }
+
+/* graph key lower, and small screens */
+.legend { bottom: 8px; }
+@media (max-width: 640px) {
+  .timeline { top: 10px; width: min(260px, calc(100% - 2 * var(--gutter-l))); padding: 8px 10px 6px; }
+  .timeline .bars { height: 24px; }
+  .timeline .count { font-size: 11px; }
+  .legend { font-size: 10px; }
+  .map-sample { left: auto; right: var(--gutter-r); bottom: 96px; max-width: 60%; font-size: 11px; }
+}
