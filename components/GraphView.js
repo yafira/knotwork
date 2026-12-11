@@ -63,8 +63,7 @@ export default function GraphView({ site }) {
     graph.current = createGraph({
       canvas: canvasRef.current,
       peek: peekRef.current,
-      // the center node is the site itself, so it carries the site's name
-      name: 'knotwork',
+      name: site.name,
       channels: site.channels,
       threads: site.threads,
       outside: site.outside || [],
@@ -110,7 +109,7 @@ export default function GraphView({ site }) {
                 <i
                   key={y}
                   className={y >= from && y <= to ? 'on' : ''}
-                  style={{ height: Math.max(2, (n / most) * 100) + '%', animationDelay: i * 40 + 'ms' }}
+                  style={{ height: Math.max(2, (n / most) * 100) + '%' }}
                 />
               )
             })}
