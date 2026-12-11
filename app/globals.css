@@ -541,3 +541,23 @@ main:focus-visible { outline: none; }
 .foot a { color: var(--thread); }
 
 .bar h1 a { color: inherit; text-decoration: none; }
+
+/* case study */
+.cs { max-width: 68ch; }
+.cs-hero { margin-bottom: 24px; }
+.cs-label { font-size: 12px; color: var(--muted); text-transform: lowercase; margin: 0 0 8px; }
+.cs-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 32px; margin: 20px 0 16px; }
+.cs-meta dt { font-size: 12px; color: var(--muted); }
+.cs-meta dd { margin: 2px 0 0; font-size: 14px; color: var(--ink); }
+.cs-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.cs-buttons a, .cs-links a { font-size: 13px; color: var(--thread); border: 2px solid var(--ink); padding: 6px 12px; text-decoration: none; box-shadow: 3px 3px 0 var(--p-lilac); }
+.cs-callout { border-left: 3px solid var(--thread); padding: 4px 0 4px 14px; color: var(--ink); }
+.cs-table { display: block; }
+.cs-table div { margin-bottom: 10px; }
+.cs-table dt { color: var(--thread); font-size: 14px; }
+.cs-table dd { margin: 2px 0 0; font-size: 14px; color: var(--ink); }
+.cs-stack { margin: 8px 0; }
+.cs-stack div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); }
+.cs-stack dt { font-size: 13px; color: var(--muted); }
+.cs-stack dd { margin: 0; font-size: 14px; color: var(--ink); }
+.cs-links { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
