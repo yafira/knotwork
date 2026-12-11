@@ -33,7 +33,7 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <header className="bar">
-          <h1>knotwork</h1>
+          <h1><a href="/">knotwork</a></h1>
           <span className="counts">
             {site.name} @ electrocute lab · {site.channels.length} channels · {site.total} blocks
           </span>

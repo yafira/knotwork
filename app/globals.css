@@ -539,3 +539,5 @@ main:focus-visible { outline: none; }
 
 .foot { padding: 32px 20px; font-size: 13px; color: var(--muted); text-align: center; }
 .foot a { color: var(--thread); }
+
+.bar h1 a { color: inherit; text-decoration: none; }
