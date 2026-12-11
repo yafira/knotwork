@@ -36,6 +36,8 @@ export async function POST(request, { params }) {
     await saveMap(username, map)
     return Response.json(map)
   } catch (err) {
+    // the reason goes to the terminal running the site
+    console.error('map build failed for ' + username, err)
     return Response.json({ error: 'could not build a map for ' + username }, { status: 502 })
   }
 }

@@ -24,7 +24,7 @@ function yearOf(c) {
   return +(c.c || '').slice(0, 4) || null
 }
 
-export default function GraphView({ site }) {
+export default function GraphView({ site, name = 'knotwork', base = '/' }) {
   const canvasRef = useRef(null)
   const peekRef = useRef(null)
   const graph = useRef(null)
@@ -54,7 +54,7 @@ export default function GraphView({ site }) {
   }
 
   function show(slug) {
-    const url = slug ? '/?c=' + slug : '/'
+    const url = (slug ? base + '?c=' + slug : base) || '/'
     if (location.pathname + location.search !== url) history.pushState(null, '', url)
     setOpen(slug)
   }
@@ -64,7 +64,7 @@ export default function GraphView({ site }) {
       canvas: canvasRef.current,
       peek: peekRef.current,
       // the center node is the site itself, so it carries the site's name
-      name: 'knotwork',
+      name,
       channels: site.channels,
       threads: site.threads,
       outside: site.outside || [],
