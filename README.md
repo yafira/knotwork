@@ -11,7 +11,19 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 - **graph** (`/`): my channels and every block inside them. pink lines join my channels that share blocks. hollow nodes around the edge are other people's channels that hold my blocks, each tied to the channels of mine it overlaps with most. hover a block to see it, click a channel to open it. the legend switches the other people's channels on and off
 - **index** (`/channels`): every channel as a card, searchable and sortable
 - **channel pages** (`/c/[slug]`): one channel's blocks, my note on it if there is one, and who else keeps its blocks
+- **case study** (`/casestudy`): how the graph was built and why. the info icon in the header links here
 - **drift** (`/drift`): one block at a time, moving on every 12 seconds. it mostly stays in one channel, sometimes crosses through a shared block into another, and now and then jumps. tick "wander" to let it walk into other people's channels. space pauses, the arrow keys step
+
+## planned: make your own map
+
+the next step is letting other people build a map of their own public are.na channels. the plan:
+
+- an entry page asks for an are.na username
+- a background job reads their public channels (60 at most in the first version) and saves the result
+- the result lives at `/u/[username]`, using the same views as this site
+- results are stored in a key-value store (vercel kv is the plan), and people can delete their map
+
+none of this is built yet. this readme will be updated when it is.
 
 ## run it
 
