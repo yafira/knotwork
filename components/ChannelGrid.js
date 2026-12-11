@@ -6,8 +6,12 @@ import { thumb, when, count } from '@/lib/shared'
 
 function Thumb({ src }) {
   const [broken, setBroken] = useState(false)
-  if (!src || broken) return <span className="empty" />
-  return <img src={thumb(src)} alt="" loading="lazy" onError={() => setBroken(true)} />
+  if (!src) return <span className="empty" />
+  // text blocks have no picture, so the snapshot keeps their first words
+  if (src.startsWith('text:')) return <span className="words">{src.slice(5)}</span>
+  if (broken) return <span className="empty" />
+  const url = src.startsWith('http') ? src : thumb(src)
+  return <img src={url} alt="" loading="lazy" onError={() => setBroken(true)} />
 }
 
 export default function ChannelGrid({ channels }) {

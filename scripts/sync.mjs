@@ -62,9 +62,15 @@ for (const c of mine) {
   for (const b of blocks) {
     if (!homes[b.id]) homes[b.id] = new Set()
     homes[b.id].add(c.slug)
-    if (th.length < 3 && b.type === 'Image' && b.image?.filename) {
-      const key = b.id + '/' + b.image.filename
-      if (thumbUrl(key) === b.image.small?.src) th.push(key)
+    if (th.length < 3) {
+      // images keep the rebuildable key. other blocks keep their preview url, if are.na has one
+      const key = b.image?.filename ? b.id + '/' + b.image.filename : null
+      if (b.type === 'Image' && key && thumbUrl(key) === b.image.small?.src) th.push(key)
+      else if (b.image?.small?.src) th.push(b.image.small.src)
+      else if (b.type === 'Text') {
+        const words = ((b.content?.plain || b.content || b.title || '') + '').trim().split(/\s+/).slice(0, 12).join(' ')
+        if (words) th.push('text:' + words)
+      }
     }
   }
 
