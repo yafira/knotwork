@@ -600,3 +600,70 @@ main:has(.cs) { background: #ece4f8; }
 /* map index intro */
 .map-intro { padding: 0 var(--gutter-r) 0 var(--gutter-l); font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
 .map-shared { padding-top: 0; }
+
+/* someone else's map: the site header steps back so it doesn't read as mine */
+body:has(.map-root) .toggle { opacity: 0.35; pointer-events: none; }
+body:has(.map-root) .counts, body:has(.map-root) .out { display: none; }
+
+/* the sample note is easy to find */
+.map-sample { background: var(--p-butter); color: #3a2d62; font-size: 13px; border-color: #3a2d62; }
+.map-sample a { color: #3a2d62; }
+.map-intro { background: var(--p-butter); color: #3a2d62; font-size: 14px; padding: 10px var(--gutter-r) 10px var(--gutter-l); margin: 0 0 12px; }
+
+/* shared blocks as cards */
+.shared-list { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.shared-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; background: var(--surface); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 var(--p-lilac); padding: 10px 14px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.shared-list em { font-style: normal; color: var(--thread); }
+.shared-list b { font-weight: 400; color: var(--thread); white-space: nowrap; }
+.map-shared h3 { margin-bottom: 4px; }
+
+/* shared blocks drawn as a knot between two channels */
+.shared-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; }
+.shared-list .end { text-align: left; overflow-wrap: anywhere; }
+.shared-list .end-r { text-align: right; }
+.shared-list .knot { position: relative; display: block; height: 2px; background: var(--thread); border-radius: 2px; }
+.shared-list .knot::before, .shared-list .knot::after { content: ''; position: absolute; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--thread); transform: translateY(-50%); }
+.shared-list .knot::before { left: 0; }
+.shared-list .knot::after { right: 0; }
+.shared-list .knot b { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font-weight: 400; font-size: 12px; color: var(--thread); white-space: nowrap; }
+
+.shared-list .link-icon { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); color: var(--thread); }
+
+/* one knot between two shared-block cards */
+.shared-list .sep { display: flex; justify-content: center; background: none; border: 0; box-shadow: none; padding: 0; color: var(--thread); }
+
+/* shared blocks run vertically: one channel above, the other below, joined by a line */
+.shared-list li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.shared-list .end, .shared-list .end-r { text-align: center; }
+.shared-list .knot { width: 2px; height: 44px; margin: 4px 0; }
+.shared-list .knot::before { top: 0; left: 50%; right: auto; transform: translate(-50%, -50%); }
+.shared-list .knot::after { top: auto; bottom: 0; left: 50%; right: auto; transform: translate(-50%, 50%); }
+.shared-list .knot b { left: 14px; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+
+/* one line runs down the list and joins the shared-block cards */
+.shared-list { position: relative; gap: 22px; }
+.shared-list::before { content: ''; position: absolute; left: 50%; top: 24px; bottom: 24px; width: 2px; background: var(--thread); transform: translateX(-50%); z-index: 0; }
+.shared-list li { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); align-items: center; gap: 8px; text-align: left; }
+.shared-list .end { text-align: left; }
+.shared-list .end-r { text-align: right; }
+.shared-list .knot { width: 10px; height: 10px; margin: 0 auto; border-radius: 50%; background: var(--thread); }
+.shared-list .knot::before, .shared-list .knot::after { display: none; }
+.shared-list .knot b { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; color: var(--thread); }
+
+.shared-list small { display: block; margin-top: 4px; font-size: 11px; color: var(--muted); }
+
+/* the line sits on top of the cards, in the empty middle column, so it stays visible */
+.shared-list::before { width: 3px; z-index: 2; pointer-events: none; }
+
+/* a tighter shared-block diagram */
+.shared-list { gap: 14px; }
+.shared-list::before { width: 2px; top: 18px; bottom: 18px; }
+.shared-list li { padding: 8px 12px; gap: 6px; }
+.shared-list .knot { width: 8px; height: 8px; }
+.shared-list small { margin-top: 2px; }
+
+/* one line per shared pair */
+.shared-list small { display: inline; margin: 0 0 0 8px; }
+.shared-list li { padding: 6px 12px; }
+.shared-list { gap: 10px; }
+.shared-list::before { top: 14px; bottom: 14px; }

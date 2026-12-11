@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import ChannelGrid from '@/components/ChannelGrid'
 import { readMap } from '@/lib/maps'
 
@@ -21,7 +22,7 @@ export default async function ChannelIndex({ params }) {
   const { shown, of, blocksPerChannel } = map.sample
 
   return (
-    <section className="index">
+    <section className="index map-root">
       <p className="map-intro">
         <a href={'/u/' + username}>graph</a> · index · work in progress. a sample of {shown} of {of} channels, the first{' '}
         {blocksPerChannel} blocks of each.
@@ -30,9 +31,18 @@ export default async function ChannelIndex({ params }) {
       <div className="map-page map-shared">
         <h3>shared blocks</h3>
         {map.threads.length ? (
-          <ul>
+          <ul className="shared-list">
             {map.threads.map(([a, b, n]) => (
-              <li key={a + b}>{names[a]} + {names[b]} · {n} shared</li>
+              <Fragment key={a + b}>
+                <li>
+                  <span className="end">
+                    {names[a]}
+                    <small>{n} shared</small>
+                  </span>
+                  <i className="knot" aria-hidden="true" />
+                  <span className="end end-r">{names[b]}</span>
+                </li>
+              </Fragment>
             ))}
           </ul>
         ) : (
