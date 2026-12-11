@@ -8,15 +8,15 @@ are.na shows channels as lists. knotwork shows them as a graph: every channel is
 
 ## screenshots
 
-![the graph in light mode, with the sample note in the corner](docs/screenshot-graph.png)
+<img src="docs/screenshot-graph.png" alt="the graph in light mode, with the sample note in the corner" width="640">
 
-![a channel's drawer: its blocks, and who else keeps them](docs/screenshot-channel.png)
+<img src="docs/screenshot-channel.png" alt="a channel's drawer: its blocks, and who else keeps them" width="640">
 
-![a channel open over the graph](docs/screenshot-drawer.png)
+<img src="docs/screenshot-drawer.png" alt="a channel open over the graph" width="640">
 
-![drift in dark mode, moving through one block at a time](docs/screenshot-drift.png)
+<img src="docs/screenshot-drift.png" alt="drift in dark mode, moving through one block at a time" width="640">
 
-![a walk through the graph, sped up](docs/screenshot-walk.gif)
+<img src="docs/screenshot-walk.gif" alt="a walk through the graph, sped up" width="640">
 
 ## what's on it
 
