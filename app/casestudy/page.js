@@ -70,6 +70,26 @@ export default function CaseStudy() {
         </div>
       </dl>
 
+      <figure className="diagram">
+        <svg viewBox="0 0 640 240" role="img" aria-label="two channel nodes joined by one shared block, with unshared blocks around each">
+          <circle cx="170" cy="120" r="48" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <circle cx="470" cy="120" r="48" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <line x1="218" y1="120" x2="422" y2="120" style={{ stroke: 'var(--thread)', strokeWidth: 4 }} />
+          <circle cx="320" cy="120" r="8" style={{ fill: 'var(--thread)' }} />
+          <text x="320" y="96" textAnchor="middle" fontSize="12" fill="currentColor">shared block</text>
+          <text x="320" y="150" textAnchor="middle" fontSize="12" fill="currentColor">knot</text>
+          {[[120, 70], [108, 132], [150, 180], [214, 62]].map(([x, y], i) => (
+            <circle key={'a' + i} cx={x} cy={y} r="4" style={{ fill: 'currentColor' }} />
+          ))}
+          {[[520, 70], [532, 134], [490, 180], [426, 62]].map(([x, y], i) => (
+            <circle key={'b' + i} cx={x} cy={y} r="4" style={{ fill: 'currentColor' }} />
+          ))}
+          <text x="170" y="210" textAnchor="middle" fontSize="13" fill="currentColor">channel A</text>
+          <text x="470" y="210" textAnchor="middle" fontSize="13" fill="currentColor">channel B</text>
+        </svg>
+        <figcaption>a block that sits in two channels is the only link between them.</figcaption>
+      </figure>
+
       <h3>03 — a hand-written layout, drawn on canvas</h3>
       <p>
         the positions come from a force-directed layout that I wrote myself. every channel pushes away from every other
@@ -80,6 +100,21 @@ export default function CaseStudy() {
         it is drawn on a single canvas element rather than as one dom node per block. that keeps all 972 blocks moving
         smoothly, and it lets hover and click work by testing positions against the layout instead of against elements.
       </p>
+
+      <figure className="diagram">
+        <svg viewBox="0 0 640 200" role="img" aria-label="three channels settling into place: two pulled together by knots, one pushed away">
+          <line x1="120" y1="100" x2="320" y2="60" style={{ stroke: 'var(--thread)', strokeWidth: 3 }} />
+          <line x1="320" y1="60" x2="500" y2="140" style={{ stroke: 'var(--thread)', strokeWidth: 1.5 }} />
+          <circle cx="120" cy="100" r="26" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <circle cx="320" cy="60" r="26" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <circle cx="500" cy="140" r="26" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <line x1="20" y1="178" x2="90" y2="178" style={{ stroke: 'currentColor', strokeWidth: 1, strokeDasharray: '4 4' }} />
+          <text x="100" y="182" fontSize="12" fill="currentColor">channels push apart</text>
+          <line x1="330" y1="178" x2="400" y2="178" style={{ stroke: 'var(--thread)', strokeWidth: 3 }} />
+          <text x="410" y="182" fontSize="12" fill="currentColor">knots pull linked channels together</text>
+        </svg>
+        <figcaption>every channel pushes away from the others, and each knot pulls its two channels closer.</figcaption>
+      </figure>
 
       <h3>04 — a timeline, an index, and a walk</h3>
       <p>
@@ -148,6 +183,31 @@ export default function CaseStudy() {
         sample. the index beside it is a grid of cards. each card opens that channel on are.na, since the site keeps the
         sample and not the full block lists.
       </p>
+
+      <figure className="diagram">
+        <svg viewBox="0 0 640 200" role="img" aria-label="the map build pipeline, six steps across two rows">
+          {[
+            [10, 20, 'username', 'entered on make a map'],
+            [230, 20, 'first 100 channels', '20 picked at random'],
+            [450, 20, 'blocks, 100 each', 'random start page'],
+            [450, 124, 'shared pairs', 'counted per channel pair'],
+            [230, 124, 'saved to vercel blob', 'maps/[username].json'],
+            [10, 124, 'map page', 'reads the saved file'],
+          ].map(([x, y, a, b], i) => (
+            <g key={i}>
+              <rect x={x} y={y} width="180" height="60" style={{ fill: 'none', stroke: 'currentColor', strokeWidth: 1.5 }} />
+              <text x={x + 90} y={y + 24} textAnchor="middle" fontSize="13" fill="currentColor">{a}</text>
+              <text x={x + 90} y={y + 44} textAnchor="middle" fontSize="11" fill="currentColor">{b}</text>
+            </g>
+          ))}
+          <line x1="190" y1="50" x2="226" y2="50" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <line x1="410" y1="50" x2="446" y2="50" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <line x1="540" y1="80" x2="540" y2="120" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <line x1="446" y1="154" x2="414" y2="154" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+          <line x1="226" y1="154" x2="194" y2="154" style={{ stroke: 'currentColor', strokeWidth: 1.5 }} />
+        </svg>
+        <figcaption>the build runs once per username, then the map page reads the saved file.</figcaption>
+      </figure>
 
       <h3>08 — what's next</h3>
       <p>
