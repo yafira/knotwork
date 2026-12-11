@@ -5,29 +5,79 @@ export default function About() {
   return (
     <article className="page about">
       <h2>about</h2>
-      <p>
+      <p className="lead">
         are.na shows a channel as a list. knotwork shows the same channels as a map, so you can see how they
         touch, and which ones keep returning to the same blocks.
       </p>
 
+      <figure className="diagram">
+        <svg viewBox="0 0 640 240" role="img" aria-labelledby="dg-title dg-desc">
+          <title id="dg-title">two channels that share one block</title>
+          <desc id="dg-desc">
+            two channels sit apart, each with its own blocks around it. one block belongs to both, and a pink knot
+            line joins the two channels through it.
+          </desc>
+          <line className="knot" x1="150" y1="120" x2="320" y2="120" />
+          <line className="knot" x1="320" y1="120" x2="490" y2="120" />
+          <g>
+            <circle className="blk" cx="92" cy="120" r="4" />
+            <circle className="blk" cx="109" cy="79" r="4" />
+            <circle className="blk" cx="150" cy="62" r="4" />
+            <circle className="blk" cx="191" cy="79" r="4" />
+            <circle className="blk" cx="191" cy="161" r="4" />
+            <circle className="blk" cx="150" cy="178" r="4" />
+            <circle className="blk" cx="109" cy="161" r="4" />
+          </g>
+          <g>
+            <circle className="blk" cx="548" cy="120" r="4" />
+            <circle className="blk" cx="531" cy="79" r="4" />
+            <circle className="blk" cx="490" cy="62" r="4" />
+            <circle className="blk" cx="449" cy="79" r="4" />
+            <circle className="blk" cx="449" cy="161" r="4" />
+            <circle className="blk" cx="490" cy="178" r="4" />
+            <circle className="blk" cx="531" cy="161" r="4" />
+          </g>
+          <circle className="ch" cx="150" cy="120" r="16" />
+          <circle className="ch" cx="490" cy="120" r="16" />
+          <circle className="shared" cx="320" cy="120" r="7" />
+          <text x="150" y="212">a channel</text>
+          <text x="320" y="92">a shared block</text>
+          <text x="490" y="212">a channel</text>
+        </svg>
+        <figcaption>
+          the pink line is a knot. the more blocks two channels share, the thicker the line.
+        </figcaption>
+      </figure>
+
       <h3>the graph</h3>
-      <ul>
+      <ul className="legend">
         <li>
-          <b>a channel</b> is a big dot. it is one of my collections on are.na, like soft computing or poetronics.
+          <span className="sw ch" aria-hidden="true" />
+          <span>
+            <b>a channel</b> is a big dot. it is one of my collections on are.na, like soft computing or poetronics.
+          </span>
         </li>
         <li>
-          <b>a block</b> is a small dot around its channel. it is one thing I saved: a link, an image, a note.
+          <span className="sw blk" aria-hidden="true" />
+          <span>
+            <b>a block</b> is a small dot around its channel. it is one thing I saved: a link, an image, a note.
+          </span>
         </li>
         <li>
-          <b>a knot</b> is a pink line between two channels that hold the same block. the more blocks they share,
-          the thicker the line.
+          <span className="sw knot" aria-hidden="true" />
+          <span>
+            <b>a knot</b> is a pink line between two channels that hold the same block.
+          </span>
         </li>
         <li>
-          <b>the timeline</b> at the top left filters by the year each channel was made. drag the two handles to
-          narrow the map to a period.
+          <span className="sw tl" aria-hidden="true" />
+          <span>
+            <b>the timeline</b> at the top left filters by the year each channel was made. drag the handles to narrow
+            the map to a period.
+          </span>
         </li>
       </ul>
-      <p>hover a block to see it, and click a channel to open its page. the graph is best with a mouse, and it can be zoomed.</p>
+      <p>hover a block to see it, and click a channel to open its page. the graph can be zoomed.</p>
 
       <h3>the index</h3>
       <p>
