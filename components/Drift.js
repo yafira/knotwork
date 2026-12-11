@@ -1,8 +1,8 @@
 'use client'
 
 // drift: one block at a time, moving on every few seconds.
-// the next block usually comes from the same channel. sometimes the walk crosses
-// into another channel that holds the same block, and now and then it jumps
+// most steps jump to a random channel, so the walk doesn't read in order. sometimes it
+// crosses into another channel that holds the same block, and sometimes it stays put
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -11,8 +11,8 @@ import { fetchPage } from '@/components/Blocks'
 
 const PACE = 12000
 const PER = 60
-const CROSS = 0.5
-const JUMP = 0.12
+const CROSS = 0.3
+const JUMP = 0.7
 const TRAIL = 10
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
@@ -109,7 +109,7 @@ export default function Drift({ site }) {
     if (where.length && r < CROSS) {
       channel = pick(where)
       how = 'cross'
-    } else if (r > 1 - JUMP) {
+    } else if (Math.random() < JUMP) {
       channel = someChannel(from.channel.s)
       how = 'jump'
     }
